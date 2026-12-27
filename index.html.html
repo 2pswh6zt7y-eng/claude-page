@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd9e4">
+<title>Ботам, это всё для тебя ❤️</title>
+<style>
+:root{--pink:#ffd9e4;--rose:#ff6f91;--red:#d6204e;--wine:#7a1533;--gold:#c99a3b;--white:#fffafb}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--wine);
+ background:linear-gradient(160deg,#fff5f7,var(--pink) 55%,#ffc2d3);user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#bg,#fx{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden}
+#fx{z-index:20}
+#bg span{position:absolute;bottom:-40px;color:var(--rose);opacity:.28;animation:float linear infinite}
+@keyframes float{to{transform:translateY(-115vh) rotate(40deg)}}
+#fx span{position:absolute;line-height:1;will-change:transform}
+#dots{position:fixed;top:calc(env(safe-area-inset-top) + 14px);left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:5}
+#dots i{width:8px;height:8px;border-radius:8px;background:#fff;box-shadow:0 0 0 1px var(--gold);transition:.4s}
+#dots i.on{width:22px;background:var(--gold)}
+.screen{position:fixed;top:0;right:0;bottom:0;left:0;overflow-y:auto;display:flex;padding:calc(env(safe-area-inset-top) + 40px) 20px calc(env(safe-area-inset-bottom) + 24px);
+ opacity:0;visibility:hidden;transform:translateY(30px) scale(.97);transition:opacity .5s,transform .6s,visibility .5s}
+.screen.active{opacity:1;visibility:visible;transform:none}
+.in{margin:auto;width:100%;max-width:420px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+h1,h2,.msg,.letter{font-family:Georgia,"Times New Roman",serif}
+h1{font-size:clamp(28px,8.4vw,40px);color:var(--red);line-height:1.2}
+h2{font-size:clamp(23px,6.5vw,30px);color:var(--red);line-height:1.3;font-weight:normal}
+.sub{font-size:18px;line-height:1.5}
+.hint{font-size:14px;opacity:.75}
+.gift.open~.hint,.big.done~.hint{visibility:hidden}
+.msg{min-height:3em;font-size:21px;font-style:italic;line-height:1.45;opacity:0;transform:translateY(12px);transition:.6s}
+.msg.show{opacity:1;transform:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--rose),var(--red));color:#fff;font-size:18px;font-weight:600;padding:16px 28px;border-radius:50px;
+ border:2px solid #f0cd7e;box-shadow:0 8px 22px rgba(214,32,78,.35);min-height:54px;transition:transform .2s}
+.btn:active{transform:scale(.94)}
+.next{opacity:0;visibility:hidden;transform:translateY(12px);transition:.5s}
+.next.show{opacity:1;visibility:visible;transform:none}
+.pulse{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%{transform:scale(1.1)}28%{transform:scale(1.03)}}
+.heart{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(214,32,78,.4))}
+.big{width:240px;width:min(68vw,260px);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.big .heart{animation:beat 1.3s infinite}
+.big.pop{transform:scale(1.22)}
+.hello{font-size:74px;animation:beat 1.6s infinite}
+.hearts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:320px}
+.hearts button{width:88px;padding:6px;animation:bob 2.4s ease-in-out infinite;transition:opacity .4s,filter .4s}
+.hearts button:nth-child(2){animation-delay:.3s}.hearts button:nth-child(3){animation-delay:.6s}
+.hearts button:nth-child(4){animation-delay:.9s}.hearts button:nth-child(5){animation-delay:1.2s}
+.hearts button.miss{opacity:.3;filter:grayscale(.7);animation:shake .4s}
+.hearts button.win{animation:win .9s forwards}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes shake{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+@keyframes win{60%{transform:scale(1.45) rotate(8deg)}100%{transform:scale(1.3)}}
+.answers{display:flex;flex-direction:column;gap:12px;width:100%}
+.answers button{background:var(--white);border:2px solid var(--rose);border-radius:18px;padding:16px;font-size:18px;box-shadow:0 5px 14px rgba(214,32,78,.14);transition:.3s}
+.answers button.sel{background:var(--red);border-color:var(--gold);color:#fff;transform:scale(1.04)}
+/* коробка */
+.gift{position:relative;width:220px;height:210px;margin-top:80px}
+.gift .box{position:absolute;bottom:0;left:15px;width:190px;height:135px;border-radius:6px 6px 16px 16px;background:linear-gradient(135deg,#ff86a5,#d6204e);box-shadow:0 16px 28px rgba(122,21,51,.3)}
+.gift .lid{position:absolute;bottom:128px;left:5px;width:210px;height:42px;border-radius:10px;background:linear-gradient(135deg,#ff9db6,#e22f5c);box-shadow:0 5px 8px rgba(122,21,51,.25);transition:transform .8s cubic-bezier(.3,1.5,.5,1);z-index:2}
+.gift .box:after,.gift .lid:after{content:"";position:absolute;top:0;bottom:0;left:50%;width:28px;margin-left:-14px;background:linear-gradient(90deg,#b8862a,#ffe3a0,#c99a3b)}
+.gift .bow{position:absolute;left:50%;bottom:40px;width:120px;margin-left:-60px}
+.gift.open .lid{transform:translate(48px,-85px) rotate(24deg)}
+.gift.idle{animation:wiggle 2.2s infinite}
+@keyframes wiggle{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-4deg)}84%{transform:rotate(4deg)}92%{transform:rotate(-2deg)}}
+.peek{position:absolute;left:0;right:0;bottom:100px;font-size:60px;opacity:0;transition:.8s .25s}
+.gift.open .peek{opacity:1;transform:translateY(-62px) scale(1.15)}
+/* конверт */
+.env{position:relative;width:300px;width:min(80vw,300px);height:200px;height:min(53.33vw,200px);margin:50px 0 10px;perspective:800px;animation:bob 3s ease-in-out infinite}
+.env div{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:10px}
+.env .back{background:#e8708f;box-shadow:0 16px 30px rgba(122,21,51,.28)}
+.env .paper{top:12px;right:16px;bottom:12px;left:16px;background:var(--white);transition:transform .7s .55s;z-index:1;display:flex;justify-content:center;padding-top:20px;font-size:34px}
+.env .front{background:linear-gradient(#ffb3c6,#ff91ad);-webkit-clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.env .flap{background:#ff7c9d;-webkit-clip-path:polygon(0 0,100% 0,50% 60%);clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;transition:transform .6s,z-index 0s .3s;z-index:3}
+.env .seal{right:auto;bottom:auto;left:50%;top:46%;width:54px;height:54px;margin-left:-27px;border-radius:50%;background:radial-gradient(#f6d58c,#c99a3b);display:flex;align-items:center;justify-content:center;font-size:24px;z-index:4;transition:.3s}
+.env.open{animation:none}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0;transform:scale(2)}
+.env.open .paper{transform:translateY(-55%)}
+.letter{display:none;width:100%;text-align:left;background:var(--white);border:1px solid var(--gold);outline:6px solid var(--white);border-radius:6px;padding:24px 20px;font-size:17px;line-height:1.65;box-shadow:0 14px 34px rgba(122,21,51,.22)}
+.letter p{margin-bottom:14px;opacity:0;animation:rise .8s forwards}
+.letter .sign{text-align:right;font-style:italic;color:var(--red);margin:0}
+@keyframes rise{from{transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#bg{display:none}.screen *{animation-duration:.01s!important;animation-iteration-count:1!important}.letter p{animation-delay:0s!important}}
+#nojs{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;padding:14px;border-radius:16px;border:2px solid #c99a3b;background:#fffafb;text-align:center;font-size:15px;line-height:1.45}
+</style>
+</head>
+<body>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" style="position:absolute">
+ <defs><radialGradient id="g" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ff9ab3"/><stop offset=".5" stop-color="#ef3d68"/><stop offset="1" stop-color="#b80f3d"/></radialGradient></defs>
+ <symbol id="h" viewBox="0 0 100 90"><path d="M50 86C20 66 4 48 4 29 4 14 15 4 28 4c10 0 18 6 22 14C54 10 62 4 72 4c13 0 24 10 24 25 0 19-16 37-46 57z" fill="url(#g)" stroke="#e6bd66" stroke-width="2"/><ellipse cx="27" cy="23" rx="11" ry="7" fill="#fff" opacity=".45" transform="rotate(-35 27 23)"/></symbol>
+</svg>
+<div id="nojs">Если кнопка не нажимается, этот просмотрщик не умеет запускать сюрприз 🙈<br>Напиши мне, и я пришлю его по-другому 💌</div>
+<div id="bg"></div>
+<div id="dots"></div>
+
+<section class="screen active"><div class="in">
+ <div class="hello">💝</div>
+ <h1>Привет, моя Ботам&nbsp;❤️</h1>
+ <p class="sub">Сегодня у меня для тебя кое-что особенное…</p>
+ <button class="btn pulse" data-next>Ну-ка, покажи 😍</button>
+</div></section>
+
+<section class="screen"><div class="in">
+ <h2>Это моё сердце</h2>
+ <button class="big" id="heart1" aria-label="Нажать на сердце"><svg class="heart" viewBox="0 0 100 90"><use href="#h" xlink:href="#h"/></svg></button>
+ <p class="hint">Нажми на него 👆</p>
+ <p class="msg" aria-live="polite"></p>
+ <button class="btn next" data-next>Дальше 💕</button>
+</div></section>
+
+<section class="screen"><div class="in">
+ <h2>Угадай, где спрятана моя любовь</h2>
+ <div class="hearts" id="game"></div>
+ <p class="msg" aria-live="polite"></p>
+ <button class="btn next" data-next>Дальше 💕</button>
+</div></section>
+
+<section class="screen"><div class="in">
+ <h2>Кто самый любимый человек моего сердца?</h2>
+ <div class="answers" id="answers">
+  <button data-r="Правильно! 🥰 Сердце проверило паспорт, фото и улыбку — это точно ты.">Я? 😍</button>
+  <button data-r="Вот это уверенность! 😌❤️ И ведь ни капли не ошиблась. Приз — тысяча поцелуев.">Конечно, я! ❤️</button>
+  <button data-r="А я и не сомневаюсь! 😂 Моё сердце даже спорить не стало — сразу сдалось тебе.">Даже не сомневайся, я! 😁</button>
+ </div>
+ <p class="msg" aria-live="polite"></p>
+ <button class="btn next" data-next>Дальше 🎁</button>
+</div></section>
+
+<section class="screen"><div class="in">
+ <h2>Тебе посылка!</h2>
+ <button class="gift idle" id="gift" aria-label="Открыть подарок">
+  <div class="peek">💖</div><div class="box"></div>
+  <div class="lid"><svg class="bow" viewBox="0 0 120 60"><g fill="#f4cf78" stroke="#b8862a" stroke-width="2"><path d="M60 42C35 5 5 5 12 28c5 17 30 18 48 14z"/><path d="M60 42C85 5 115 5 108 28c-5 17-30 18-48 14z"/><circle cx="60" cy="41" r="10"/></g></svg></div>
+ </button>
+ <p class="hint">Открой коробочку 🎀</p>
+ <p class="msg" aria-live="polite"></p>
+ <button class="btn next" data-next>Дальше 💌</button>
+</div></section>
+
+<section class="screen"><div class="in">
+ <h2 id="letterTitle">Тебе письмо 💌</h2>
+ <button class="env" id="env" aria-label="Открыть конверт">
+  <div class="back"></div><div class="paper">💗</div><div class="front"></div><div class="flap"></div><div class="seal">❤️</div>
+ </button>
+ <p class="hint" id="envHint">Нажми на конверт</p>
+ <article class="letter" id="letter">
+  <p>Моя любимая Ботам!</p>
+  <p>Иногда мне кажется, что обычных слов недостаточно, чтобы рассказать, насколько ты дорога мне.</p>
+  <p>Спасибо тебе за нашу семью, за наших деток, за тепло, которое ты приносишь в мою жизнь.</p>
+  <p>Я знаю, что мы не идеальны, у нас бывают разные дни, иногда мы спорим, иногда не понимаем друг друга. Но несмотря ни на что, я хочу, чтобы ты знала: ты очень важная часть моей жизни.</p>
+  <p>Я хочу чаще видеть твою улыбку, обнимать тебя, заботиться о тебе и делать счастливой.</p>
+  <p>Если бы мне снова пришлось выбирать человека, с которым я хочу пройти этот жизненный путь, я бы снова выбрал тебя.</p>
+  <p>Я люблю тебя, моя Ботам! ❤️</p>
+  <p class="sign">Твой муж</p>
+ </article>
+ <button class="btn next" data-next>Это ещё не всё ✨</button>
+</div></section>
+
+<section class="screen"><div class="in">
+ <div class="big" id="heart2"><svg class="heart" viewBox="0 0 100 90"><use href="#h" xlink:href="#h"/></svg></div>
+ <h2>И помни: из всех людей на этой планете моё сердце выбрало именно тебя</h2>
+ <button class="btn pulse" id="love">Нажми, если тоже меня любишь ❤️</button>
+ <p class="msg" aria-live="polite"></p>
+ <button class="btn next" id="again">Ещё раз с начала 🔁</button>
+</div></section>
+
+<div id="fx"></div>
+<script>
+(function(){
+document.getElementById('nojs').style.display='none';
+var $=function(s,r){return (r||document).querySelector(s)};
+var screens=document.querySelectorAll('.screen'),fx=$('#fx'),cur=0,timers=[];
+var ICONS=['❤️','💖','💕','💗','🌸','✨'];
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rnd(a,b){return a+Math.random()*(b-a)}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function later(f,t){timers.push(setTimeout(f,t))}
+function buzz(p){if(navigator.vibrate){try{navigator.vibrate(p)}catch(e){}}}
+
+function particle(x,y,dx,dy,dur,size){
+ if(!fx.animate||fx.childElementCount>160)return;
+ var s=document.createElement('span');s.textContent=pick(ICONS);
+ s.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+size+'px';fx.appendChild(s);
+ var a=s.animate([
+  {transform:'translate(-50%,-50%) scale(.3)',opacity:1},
+  {transform:'translate('+dx*.7+'px,'+dy*.7+'px) scale(1.1)',opacity:1,offset:.5},
+  {transform:'translate('+dx+'px,'+(dy+90)+'px) rotate('+rnd(-90,90)+'deg)',opacity:0}],
+  {duration:dur,easing:'cubic-bezier(.2,.7,.4,1)',fill:'forwards'});
+ a.onfinish=function(){s.remove()};
+}
+function burst(el,n){
+ var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+ if(reduce)n=6;
+ for(var i=0;i<n;i++){var a=rnd(0,6.28),d=rnd(70,210);particle(x,y,Math.cos(a)*d,Math.sin(a)*d,rnd(900,1700),rnd(16,32))}
+}
+function rain(){
+ var n=reduce?10:110;
+ for(var i=0;i<n;i++)later(function(){particle(rnd(0,innerWidth),-20,rnd(-60,60),innerHeight,rnd(2200,3800),rnd(18,36))},i*45);
+}
+function say(screen,text){var m=$('.msg',screens[screen]);m.classList.remove('show');void m.offsetWidth;m.textContent=text;m.classList.add('show')}
+function unlock(screen){var b=$('[data-next].next',screens[screen]);if(b)b.classList.add('show')}
+
+for(var i=0;i<14;i++){var s=document.createElement('span');s.textContent=pick(['♥','♡','✿']);
+ s.style.cssText='left:'+rnd(0,95)+'%;font-size:'+rnd(14,34)+'px;animation-duration:'+rnd(9,18)+'s;animation-delay:-'+rnd(0,15)+'s';$('#bg').appendChild(s)}
+screens.forEach(function(){$('#dots').appendChild(document.createElement('i'))});
+function go(n){
+ screens[cur].classList.remove('active');cur=n;screens[n].classList.add('active');screens[n].scrollTop=0;
+ document.querySelectorAll('#dots i').forEach(function(d,i){d.classList.toggle('on',i===n)});
+}
+go(0);
+document.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){burst(b,10);go(cur+1)}});
+
+/* 2. сердце */
+var h1=$('#heart1');
+h1.onclick=function(){
+ h1.classList.add('pop','done');later(function(){h1.classList.remove('pop')},350);
+ burst(h1,30);buzz(40);say(1,'Каждое биение моего сердца напоминает мне о тебе');unlock(1);
+};
+
+/* 3. игра: любовь не может оказаться в первом выбранном сердце */
+var winner=-1,tries=0,found=false,game=$('#game');
+var misses=['Тут только мои мысли о тебе 😊 Ищи дальше!','Здесь спрятан поцелуй 😘 Но любовь — в другом!','Тепло, очень тепло! 🔥','Почти! Моё сердце волнуется 🙈'];
+function newGame(){
+ game.innerHTML='';tries=0;found=false;winner=-1;
+ for(var i=0;i<5;i++)(function(i){
+  var b=document.createElement('button');b.setAttribute('aria-label','Сердце '+(i+1));
+  b.innerHTML='<svg class="heart" viewBox="0 0 100 90"><use href="#h" xlink:href="#h"/></svg>';
+  b.onclick=function(){
+   if(found){burst(b,8);return}
+   if(b.classList.contains('miss'))return;
+   if(winner<0){do{winner=Math.floor(Math.random()*5)}while(winner===i)}
+   if(i===winner){found=true;b.classList.add('win');burst(b,35);buzz([40,60,40]);say(2,'Ты нашла её! Хотя она всегда принадлежала только тебе');unlock(2)}
+   else{b.classList.add('miss');burst(b,5);say(2,misses[tries++%misses.length])}
+  };
+  game.appendChild(b);
+ })(i);
+}
+newGame();
+
+/* 4. вопрос */
+document.querySelectorAll('#answers button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('#answers button').forEach(function(x){x.classList.remove('sel')});
+ b.classList.add('sel');burst(b,24);buzz(40);say(3,b.getAttribute('data-r'));unlock(3);
+}});
+
+/* 5. подарок */
+var gift=$('#gift');
+gift.onclick=function(){
+ gift.classList.remove('idle');gift.classList.add('open');burst(gift,40);buzz(60);
+ later(function(){say(4,'Внутри самый большой подарок, который мне подарила жизнь — это ты');unlock(4)},500);
+};
+
+/* 6. письмо */
+var env=$('#env'),letter=$('#letter');
+env.onclick=function(){
+ if(env.classList.contains('open'))return;
+ env.classList.add('open');burst(env,18);
+ later(function(){
+  env.style.display='none';$('#envHint').style.display='none';$('#letterTitle').style.display='none';
+  letter.style.display='block';
+  letter.querySelectorAll('p').forEach(function(p,i){p.style.animationDelay=(i*.7)+'s'});
+  screens[5].scrollTop=0;unlock(5);
+ },1400);
+};
+
+/* 7. финал */
+var love=$('#love'),heart2=$('#heart2');
+love.onclick=function(){
+ heart2.classList.add('pop');burst(heart2,45);rain();buzz([60,80,60,80,120]);
+ love.classList.remove('pulse');love.textContent='Я тоже тебя люблю ❤️';
+ say(6,'А теперь иди сюда, я хочу тебя обнять! ❤️');
+ $('#again').classList.add('show');
+ later(function(){$('#again').scrollIntoView({behavior:'smooth',block:'end'})},300);
+};
+
+$('#again').onclick=function(){
+ timers.forEach(clearTimeout);timers=[];fx.innerHTML='';
+ document.querySelectorAll('.msg').forEach(function(m){m.classList.remove('show');m.textContent=''});
+ document.querySelectorAll('.next').forEach(function(b){b.classList.remove('show')});
+ document.querySelectorAll('.sel').forEach(function(b){b.classList.remove('sel')});
+ gift.classList.remove('open');gift.classList.add('idle');
+ env.classList.remove('open');env.style.display='';$('#envHint').style.display='';$('#letterTitle').style.display='';letter.style.display='none';
+ heart2.classList.remove('pop');h1.classList.remove('done');love.classList.add('pulse');love.textContent='Нажми, если тоже меня любишь ❤️';
+ newGame();go(0);
+};
+})();
+</script>
+</body>
+</html>
